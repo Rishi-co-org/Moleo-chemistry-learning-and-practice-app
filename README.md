@@ -24,7 +24,3 @@ This generates a static site in `dist/` with no backend server or database requi
 2. In your GitHub repo, go to **Settings → Pages**.
 3. Under **Build and deployment → Source**, select **GitHub Actions**.
 4. Every push to `main` automatically runs `.github/workflows/deploy.yml` and publishes `dist/` to `https://<your-username>.github.io/<repo-name>/`.
-
-## Alternative: Free Hosting on Vercel
-
-Import the same GitHub repository at [vercel.com/new](https://vercel.com/new). Vercel detects Vite automatically (or uses `vercel.json`) and deploys `dist/`.
