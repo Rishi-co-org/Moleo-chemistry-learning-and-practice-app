@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BlitzRouteImport } from './routes/blitz'
 import { Route as ExamRouteImport } from './routes/exam'
+import { Route as LabsRouteImport } from './routes/labs'
 import { Route as LeagueRouteImport } from './routes/league'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -23,9 +25,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlitzRoute = BlitzRouteImport.update({
+  id: '/blitz',
+  path: '/blitz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExamRoute = ExamRouteImport.update({
   id: '/exam',
   path: '/exam',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabsRoute = LabsRouteImport.update({
+  id: '/labs',
+  path: '/labs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LeagueRoute = LeagueRouteImport.update({
@@ -61,7 +73,9 @@ const NotesSkillIdRoute = NotesSkillIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/blitz': typeof BlitzRoute
   '/exam': typeof ExamRoute
+  '/labs': typeof LabsRoute
   '/league': typeof LeagueRoute
   '/practice': typeof PracticeRoute
   '/profile': typeof ProfileRoute
@@ -71,7 +85,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/blitz': typeof BlitzRoute
   '/exam': typeof ExamRoute
+  '/labs': typeof LabsRoute
   '/league': typeof LeagueRoute
   '/practice': typeof PracticeRoute
   '/profile': typeof ProfileRoute
@@ -82,7 +98,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/blitz': typeof BlitzRoute
   '/exam': typeof ExamRoute
+  '/labs': typeof LabsRoute
   '/league': typeof LeagueRoute
   '/practice': typeof PracticeRoute
   '/profile': typeof ProfileRoute
@@ -94,7 +112,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/blitz'
     | '/exam'
+    | '/labs'
     | '/league'
     | '/practice'
     | '/profile'
@@ -104,7 +124,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/blitz'
     | '/exam'
+    | '/labs'
     | '/league'
     | '/practice'
     | '/profile'
@@ -114,7 +136,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/blitz'
     | '/exam'
+    | '/labs'
     | '/league'
     | '/practice'
     | '/profile'
@@ -125,7 +149,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BlitzRoute: typeof BlitzRoute
   ExamRoute: typeof ExamRoute
+  LabsRoute: typeof LabsRoute
   LeagueRoute: typeof LeagueRoute
   PracticeRoute: typeof PracticeRoute
   ProfileRoute: typeof ProfileRoute
@@ -143,11 +169,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blitz': {
+      id: '/blitz'
+      path: '/blitz'
+      fullPath: '/blitz'
+      preLoaderRoute: typeof BlitzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/exam': {
       id: '/exam'
       path: '/exam'
       fullPath: '/exam'
       preLoaderRoute: typeof ExamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/labs': {
+      id: '/labs'
+      path: '/labs'
+      fullPath: '/labs'
+      preLoaderRoute: typeof LabsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/league': {
@@ -197,7 +237,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BlitzRoute: BlitzRoute,
   ExamRoute: ExamRoute,
+  LabsRoute: LabsRoute,
   LeagueRoute: LeagueRoute,
   PracticeRoute: PracticeRoute,
   ProfileRoute: ProfileRoute,

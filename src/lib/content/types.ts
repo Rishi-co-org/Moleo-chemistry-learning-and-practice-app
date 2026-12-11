@@ -14,7 +14,16 @@ export type NoteBlock =
       right: { title: string; items: string[] };
     };
 
-export type McqExercise = {
+export type ExerciseKind = "concept" | "numerical" | "mechanism" | "test";
+export type ExerciseTier = 1 | 2 | 3;
+
+type ExerciseMeta = {
+  concept?: string;
+  tier?: ExerciseTier;
+  kind?: ExerciseKind;
+};
+
+export type McqExercise = ExerciseMeta & {
   id: string;
   type: "mcq";
   prompt: string;
@@ -23,7 +32,7 @@ export type McqExercise = {
   explanation: string;
 };
 
-export type TfExercise = {
+export type TfExercise = ExerciseMeta & {
   id: string;
   type: "tf";
   prompt: string;
@@ -31,7 +40,7 @@ export type TfExercise = {
   explanation: string;
 };
 
-export type TapExercise = {
+export type TapExercise = ExerciseMeta & {
   id: string;
   type: "tap";
   prompt: string;
@@ -40,7 +49,7 @@ export type TapExercise = {
   explanation: string;
 };
 
-export type MatchExercise = {
+export type MatchExercise = ExerciseMeta & {
   id: string;
   type: "match";
   prompt?: string;
@@ -48,7 +57,7 @@ export type MatchExercise = {
   explanation: string;
 };
 
-export type FillExercise = {
+export type FillExercise = ExerciseMeta & {
   id: string;
   type: "fill";
   prompt: string;
@@ -57,7 +66,7 @@ export type FillExercise = {
   explanation: string;
 };
 
-export type OrderExercise = {
+export type OrderExercise = ExerciseMeta & {
   id: string;
   type: "order";
   prompt: string;
@@ -65,13 +74,34 @@ export type OrderExercise = {
   explanation: string;
 };
 
-export type NumericExercise = {
+export type NumericExercise = ExerciseMeta & {
   id: string;
   type: "numeric";
   prompt: string;
   answer: number;
   tolerance?: number;
   unit?: string;
+  explanation: string;
+};
+
+export type CftExercise = ExerciseMeta & {
+  id: string;
+  type: "cft";
+  prompt: string;
+  dCount: number;
+  strongField: boolean;
+  expectedT2g: number;
+  expectedEg: number;
+  expectedUnpaired: number;
+  explanation: string;
+};
+
+export type BalanceExercise = ExerciseMeta & {
+  id: string;
+  type: "balance";
+  prompt: string;
+  terms: { formula: string; side: "L" | "R" }[];
+  coefficients: number[];
   explanation: string;
 };
 
@@ -82,7 +112,9 @@ export type Exercise =
   | MatchExercise
   | FillExercise
   | OrderExercise
-  | NumericExercise;
+  | NumericExercise
+  | CftExercise
+  | BalanceExercise;
 
 export type Skill = {
   id: string;

@@ -43,3 +43,10 @@ export function playClick(mute: boolean) {
   if (mute) return;
   beep(660, 0.04, "square", 0.02, 0);
 }
+
+export function playCombo(mute: boolean, combo: number) {
+  if (mute) return;
+  const base = Math.min(1046, 523 + combo * 45);
+  beep(base, 0.07, "sine", 0.04, 0);
+  beep(base * 1.25, 0.1, "sine", 0.04, 0.05);
+}

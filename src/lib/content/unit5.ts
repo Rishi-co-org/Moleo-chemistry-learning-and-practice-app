@@ -1,5 +1,5 @@
 import type { ChemUnit } from "./types";
-import { fill, match, mcq, tap, tf } from "./helpers";
+import { cft, fill, match, mcq, tap, tf } from "./helpers";
 
 export const unit5: ChemUnit = {
   id: "coordination",
@@ -328,6 +328,26 @@ export const unit5: ChemUnit = {
           ["Mg", "Co", "Fe", "Zn"],
           2,
           "Chlorophyll is Mg, vitamin B12 is Co, haemoglobin is Fe.",
+        ),
+        cft(
+          "u5-c-q7",
+          "Fill the octahedral d-orbitals for high-spin $\\ce{[FeF6]^3-}$ ($d^5$, weak field):",
+          5,
+          false,
+          3,
+          2,
+          5,
+          "Weak field ($\\Delta_o < P$): Hund's rule puts 1 electron in each of the three $t_{2g}$ and two $e_g$ orbitals ($t_{2g}^3 e_g^2$, 5 unpaired).",
+        ),
+        cft(
+          "u5-c-q8",
+          "Fill the octahedral d-orbitals for low-spin $\\ce{[Co(NH3)6]^3+}$ ($d^6$, strong field):",
+          6,
+          true,
+          6,
+          0,
+          0,
+          "Strong field ($\\Delta_o > P$): all 6 electrons pair up in $t_{2g}$ ($t_{2g}^6 e_g^0$, diamagnetic, 0 unpaired).",
         ),
       ],
     },

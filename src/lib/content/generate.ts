@@ -341,9 +341,8 @@ const makers: Record<string, Maker[]> = {
       const a = pick(r, [1, 2]);
       const b = pick(r, [0, 1, 2]);
       const overall = a + b;
-      const labels = ["0", "1", "2", "3", "4"];
-      const options = labels.slice(0, 4);
-      const idx = Math.min(overall, 3);
+      const options = ["1", "2", "3", "4"];
+      const idx = overall - 1;
       return mcq(
         `u3-ord-g-${n}-${a}-${b}`,
         `Rate = k [A]${a === 1 ? "" : "²"} [B]${b === 0 ? "⁰" : b === 1 ? "" : "²"}. Overall order is`,

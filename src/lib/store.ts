@@ -1,18 +1,21 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { Exercise } from "./content/types";
+import { requestPersistentStorage, useHistory } from "./history";
+import { localDateKey } from "./utils";
 
 const MAX_HEARTS = 5;
 const HEART_REGEN_MS = 12 * 60 * 1000;
 const DEFAULT_GOAL = 20;
 
 function todayKey(d = new Date()) {
-  return d.toISOString().slice(0, 10);
+  return localDateKey(d);
 }
 
-function yesterdayKey() {
+function daysAgoKey(days: number) {
   const d = new Date();
-  d.setDate(d.getDate() - 1);
-  return todayKey(d);
+  d.setDate(d.getDate() - days);
+  return localDateKey(d);
 }
 
 export type ProgressState = {
@@ -32,18 +35,22 @@ export type ProgressState = {
   weekKey: string;
   crowns: Record<string, number>;
   missed: string[];
+  missedBank: Record<string, Exercise>;
   seen: string[];
   mute: boolean;
   cramMode: boolean;
   freeze: boolean;
+  bestBlitzScore: number;
   setName: (name: string) => void;
-  completeOnboarding: (name: string, goal: number) => void;
+  completeOnboarding: (name: string, goal: number, cramMode?: boolean) => void;
   regenHearts: () => void;
   spendHeart: () => boolean;
   refillHearts: () => void;
   award: (xp: number, gems: number) => void;
+  setBestBlitzScore: (score: number) => void;
   addCrown: (skillId: string) => void;
-  markMissed: (exerciseId: string, correct: boolean) => void;
+  markMissed: (exerciseId: string, correct: boolean, exercise?: Exercise) => void;
+  pruneMissed: (validIds: Set<string>) => void;
   tickStreak: () => void;
   buy: (item: "hearts" | "freeze" | "double", cost: number) => boolean;
   toggleMute: () => void;
@@ -59,7 +66,7 @@ function weekStamp() {
 }
 
 const initial = {
-  hydrated: false,
+  hydrated: true,
   name: "Chemist",
   onboarded: false,
   dailyGoal: DEFAULT_GOAL,
@@ -75,10 +82,12 @@ const initial = {
   weekKey: weekStamp(),
   crowns: {} as Record<string, number>,
   missed: [] as string[],
+  missedBank: {} as Record<string, Exercise>,
   seen: [] as string[],
   mute: false,
-  cramMode: true,
+  cramMode: false,
   freeze: false,
+  bestBlitzScore: 0,
 };
 
 export const useProgress = create<ProgressState>()(
@@ -86,8 +95,10 @@ export const useProgress = create<ProgressState>()(
     (set, get) => ({
       ...initial,
       setName: (name) => set({ name }),
-      completeOnboarding: (name, goal) =>
-        set({ name: name.trim() || "Chemist", dailyGoal: goal, onboarded: true }),
+      completeOnboarding: (name, goal, cramMode = false) => {
+        void requestPersistentStorage();
+        set({ name: name.trim() || "Chemist", dailyGoal: goal, cramMode, onboarded: true });
+      },
       regenHearts: () => {
         const s = get();
         if (s.hearts >= MAX_HEARTS) return;
@@ -125,30 +136,49 @@ export const useProgress = create<ProgressState>()(
           weekKey: wk,
         });
       },
+      setBestBlitzScore: (score) => {
+        if (score > get().bestBlitzScore) set({ bestBlitzScore: score });
+      },
       addCrown: (skillId) => {
         const s = get();
         const n = Math.min(5, (s.crowns[skillId] ?? 0) + 1);
         set({ crowns: { ...s.crowns, [skillId]: n } });
       },
-      markMissed: (exerciseId, correct) => {
+      markMissed: (exerciseId, correct, exercise) => {
         const s = get();
         const seenSet = s.seen.includes(exerciseId) ? s.seen : [...s.seen, exerciseId];
         const seen = seenSet.length > 400 ? seenSet.slice(-400) : seenSet;
         let missed = s.missed.filter((id) => id !== exerciseId);
-        if (!correct) missed = [...missed, exerciseId];
+        const nextBank = { ...s.missedBank };
+        if (correct) {
+          delete nextBank[exerciseId];
+        } else {
+          missed = [...missed, exerciseId];
+          if (exercise) nextBank[exerciseId] = exercise;
+        }
         if (missed.length > 80) missed = missed.slice(-80);
-        set({ seen, missed });
+        const keep = new Set(missed);
+        for (const k of Object.keys(nextBank)) {
+          if (!keep.has(k)) delete nextBank[k];
+        }
+        set({ seen, missed, missedBank: nextBank });
+      },
+      pruneMissed: (validIds) => {
+        const s = get();
+        const missed = s.missed.filter((id) => validIds.has(id) || Boolean(s.missedBank[id]));
+        if (missed.length === s.missed.length) return;
+        set({ missed });
       },
       tickStreak: () => {
         const s = get();
         const today = todayKey();
         if (s.lastActiveDate === today) return;
-        if (s.lastActiveDate === yesterdayKey()) {
+        if (s.lastActiveDate === daysAgoKey(1)) {
           set({ streak: s.streak + 1, lastActiveDate: today });
-        } else if (s.freeze && s.lastActiveDate) {
+        } else if (s.freeze && s.lastActiveDate === daysAgoKey(2)) {
           set({ freeze: false, lastActiveDate: today });
         } else {
-          set({ streak: s.streak === 0 ? 1 : 1, lastActiveDate: today });
+          set({ streak: 1, freeze: false, lastActiveDate: today });
         }
       },
       buy: (item, cost) => {
@@ -161,11 +191,13 @@ export const useProgress = create<ProgressState>()(
       },
       toggleMute: () => set({ mute: !get().mute }),
       toggleCram: () => set({ cramMode: !get().cramMode }),
-      reset: () => set({ ...initial, hydrated: true, onboarded: true, name: get().name }),
+      reset: () => {
+        useHistory.getState().clearAll();
+        set({ ...initial, hydrated: true, onboarded: true, name: get().name });
+      },
     }),
     {
       name: "moleo-progress-v1",
-      skipHydration: true,
       onRehydrateStorage: () => () => {
         useProgress.setState({ hydrated: true });
         useProgress.getState().regenHearts();
@@ -186,10 +218,12 @@ export const useProgress = create<ProgressState>()(
         weekKey: s.weekKey,
         crowns: s.crowns,
         missed: s.missed,
+        missedBank: s.missedBank,
         seen: s.seen,
         mute: s.mute,
         cramMode: s.cramMode,
         freeze: s.freeze,
+        bestBlitzScore: s.bestBlitzScore,
       }),
     },
   ),

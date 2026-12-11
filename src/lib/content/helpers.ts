@@ -1,4 +1,6 @@
 import type {
+  BalanceExercise,
+  CftExercise,
   Exercise,
   FillExercise,
   MatchExercise,
@@ -74,6 +76,39 @@ export function numeric(
   extra?: { tolerance?: number; unit?: string },
 ): NumericExercise {
   return { id, type: "numeric", prompt, answer, explanation, ...extra };
+}
+
+export function cft(
+  id: string,
+  prompt: string,
+  dCount: number,
+  strongField: boolean,
+  expectedT2g: number,
+  expectedEg: number,
+  expectedUnpaired: number,
+  explanation: string,
+): CftExercise {
+  return {
+    id,
+    type: "cft",
+    prompt,
+    dCount,
+    strongField,
+    expectedT2g,
+    expectedEg,
+    expectedUnpaired,
+    explanation,
+  };
+}
+
+export function balance(
+  id: string,
+  prompt: string,
+  terms: { formula: string; side: "L" | "R" }[],
+  coefficients: number[],
+  explanation: string,
+): BalanceExercise {
+  return { id, type: "balance", prompt, terms, coefficients, explanation };
 }
 
 export function bank(...groups: Exercise[][]): Exercise[] {
