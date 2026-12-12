@@ -248,12 +248,12 @@ export const unit3: ChemUnit = {
       notes: [
         {
           kind: "formula",
-          text: "k = A e^{−Ea / RT}",
+          text: "$k = A e^{-E_a / RT}$",
           note: "A = frequency factor (collisions with the right orientation). Ea = activation energy. R = 8.314 J mol⁻¹ K⁻¹.",
         },
         {
           kind: "formula",
-          text: "log (k2 / k1) = (Ea / 2.303 R) (1/T1 − 1/T2)",
+          text: "$\\log\\frac{k_2}{k_1} = \\frac{E_a}{2.303 R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$",
         },
         {
           kind: "bullets",

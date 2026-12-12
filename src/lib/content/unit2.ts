@@ -113,11 +113,11 @@ export const unit2: ChemUnit = {
       notes: [
         {
           kind: "formula",
-          text: "E = E° − (RT / nF) ln Q",
+          text: "$E = E^\\circ - \\frac{RT}{nF} \\ln Q$",
         },
         {
           kind: "formula",
-          text: "At 298 K:  E = E° − (0.059 / n) log Q",
+          text: "At $298\\text{ K}$: $E = E^\\circ - \\frac{0.059}{n} \\log Q$",
           note: "n = moles of electrons in the balanced cell reaction. Q is the reaction quotient with solids = 1.",
         },
         {
@@ -127,12 +127,12 @@ export const unit2: ChemUnit = {
         },
         {
           kind: "formula",
-          text: "ΔG° = − n F E°cell",
+          text: "$\\Delta G^\\circ = -n F E^\\circ_{\\text{cell}}$",
           note: "F = 96500 C mol⁻¹. If E° > 0, ΔG° < 0, reaction is spontaneous.",
         },
         {
           kind: "formula",
-          text: "log K = n E° / 0.059     (298 K)",
+          text: "$\\log K = \\frac{n E^\\circ}{0.059} \\quad (298\\text{ K})$",
           note: "Huge K when E° is even a few tenths of a volt — the cell reaction goes almost to completion.",
         },
         {
@@ -399,7 +399,7 @@ export const unit2: ChemUnit = {
         },
         {
           kind: "formula",
-          text: "Anode: Fe → Fe2+ + 2e−     Cathode: O2 + 4H+ + 4e− → 2H2O",
+          text: "Anode: $\\ce{Fe -> Fe^2+ + 2e-}$ · Cathode: $\\ce{O2 + 4H+ + 4e- -> 2H2O}$",
         },
         {
           kind: "bullets",

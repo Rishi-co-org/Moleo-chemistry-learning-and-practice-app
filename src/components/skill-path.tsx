@@ -1,10 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { BookOpen, Check, Crown, Lock } from "lucide-react";
 import { useMemo } from "react";
+import { getDueCountBySkill } from "@/lib/adaptive/srs";
 import { CATALOG } from "@/lib/content/catalog";
+import { useHistory } from "@/lib/history";
 import { useProgress } from "@/lib/store";
-import { UNIT_THEME } from "@/lib/utils";
+import { localDateKey, UNIT_THEME } from "@/lib/utils";
 import { Mascot } from "./mascot";
+import { WelcomeBanner } from "./welcome-banner";
 
 const OFFSETS = [0, 56, 0, -56];
 
@@ -13,7 +16,9 @@ export function SkillPath() {
   const xpToday = useProgress((s) => s.xpToday);
   const xpTodayDate = useProgress((s) => s.xpTodayDate);
   const goal = useProgress((s) => s.dailyGoal);
-  const today = new Date().toISOString().slice(0, 10);
+  const srsMemory = useHistory((s) => s.srsMemory);
+  const dueBySkill = useMemo(() => getDueCountBySkill(srsMemory), [srsMemory]);
+  const today = localDateKey();
   const todayXp = xpTodayDate === today ? xpToday : 0;
   const goalPct = Math.min(100, Math.round((todayXp / Math.max(goal, 1)) * 100));
 
@@ -28,6 +33,8 @@ export function SkillPath() {
 
   return (
     <div className="pt-4 pb-8">
+      <WelcomeBanner firstLocked={firstLocked} />
+
       <section className="rounded-[20px] border-2 border-line p-4">
         <div className="flex items-center justify-between">
           <p className="text-xs font-extrabold tracking-wide text-muted uppercase">Daily goal</p>
@@ -116,11 +123,15 @@ export function SkillPath() {
                               <span className="text-2xl font-black">{i + 1}</span>
                             )}
                           </span>
-                          {n > 0 && (
+                          {n > 0 && (dueBySkill[skill.id] ?? 0) >= 3 ? (
+                            <span className="absolute -top-2 -right-3 rounded-full bg-streak px-2 py-0.5 text-[10px] font-black tracking-wide text-white uppercase shadow-xs">
+                              Refresh
+                            </span>
+                          ) : n > 0 ? (
                             <span className="absolute -top-2 -right-2 flex size-7 items-center justify-center rounded-full bg-gold text-ink shadow-[0_2px_0_#e5a100]">
                               <Crown className="size-4" />
                             </span>
-                          )}
+                          ) : null}
                           {current && (
                             <span className="absolute -top-8 left-1/2 -translate-x-1/2 rounded-full bg-white px-2 py-0.5 text-[10px] font-black tracking-wide text-sky uppercase shadow-[0_2px_0_#e5e5e5]">
                               Start

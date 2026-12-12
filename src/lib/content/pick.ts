@@ -65,10 +65,10 @@ function unique(list: Exercise[]): Exercise[] {
   const seenPrompt = new Set<string>();
   const out: Exercise[] = [];
   for (const q of list) {
-    const p = q.prompt.trim();
-    if (seenId.has(q.id) || seenPrompt.has(p)) continue;
+    const p = (q.prompt ?? "").trim();
+    if (seenId.has(q.id) || (p && seenPrompt.has(p))) continue;
     seenId.add(q.id);
-    seenPrompt.add(p);
+    if (p) seenPrompt.add(p);
     out.push(q);
   }
   return out;
@@ -116,15 +116,21 @@ export function pickMix(seen: string[], seed: number, count = DRILL_LEN): Exerci
   return picked;
 }
 
-export function pickReview(missedIds: string[], seed: number, count = DRILL_LEN): Exercise[] {
+export function pickReview(
+  missedIds: string[],
+  seed: number,
+  count = DRILL_LEN,
+  missedBank: Record<string, Exercise> = {},
+): Exercise[] {
   const found: Exercise[] = [];
   const seenPrompt = new Set<string>();
   for (const id of missedIds) {
-    const hit = getExercise(id);
-    if (!hit) continue;
-    if (seenPrompt.has(hit.exercise.prompt)) continue;
-    seenPrompt.add(hit.exercise.prompt);
-    found.push(hit.exercise);
+    const exercise = getExercise(id)?.exercise ?? missedBank[id];
+    if (!exercise) continue;
+    const prompt = (exercise.prompt ?? "").trim();
+    if (prompt && seenPrompt.has(prompt)) continue;
+    if (prompt) seenPrompt.add(prompt);
+    found.push(exercise);
   }
   if (found.length >= 3) return shuffleSeeded(found, seed).slice(0, count);
   const extra = pickMix([], seed + 99, count);
