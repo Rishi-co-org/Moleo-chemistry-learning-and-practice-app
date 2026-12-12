@@ -1,5 +1,5 @@
 import type { ChemUnit } from "./types";
-import { balance, fill, match, mcq, tap, tf } from "./helpers";
+import { fill, match, mcq, tap, tf } from "./helpers";
 
 export const unit4: ChemUnit = {
   id: "dfblock",
@@ -179,7 +179,7 @@ export const unit4: ChemUnit = {
           kind: "bullets",
           items: [
             "From pyrolusite MnO2 fused with KOH/air → K2MnO4 (green) → electrolytic oxidation → KMnO4 (purple).",
-            "Acid medium (most common): $\\ce{MnO4^- + 8H+ + 5e- -> Mn^2+ + 4H2O}$. Equivalent mass = $M/5$.",
+            "Acid medium (most common): MnO4− + 8H+ + 5e− → Mn2+ + 4H2O. Equivalent mass = M/5.",
             "Neutral/weakly alkaline: MnO4− → MnO2 (Mn4+), n = 3.",
             "Strong alkali: MnO4− → MnO42− (Mn6+), n = 1.",
             "Oxidises oxalate, Fe2+, I−, H2S, SO2. Self-indicator (pink to colourless).",
@@ -224,34 +224,6 @@ export const unit4: ChemUnit = {
           "O2",
           "2 KMnO4 → K2MnO4 + MnO2 + O2. A lab method for oxygen.",
           ["oxygen", "O2"],
-        ),
-        balance(
-          "u4-k-q6",
-          "Balance the oxidation of $\\ce{Fe^2+}$ by acidic $\\ce{MnO4^-}$:",
-          [
-            { formula: "MnO4^-", side: "L" },
-            { formula: "Fe^2+", side: "L" },
-            { formula: "H+", side: "L" },
-            { formula: "Mn^2+", side: "R" },
-            { formula: "Fe^3+", side: "R" },
-            { formula: "H2O", side: "R" },
-          ],
-          [1, 5, 8, 1, 5, 4],
-          "$\\ce{MnO4^- + 5Fe^2+ + 8H+ -> Mn^2+ + 5Fe^3+ + 4H2O}$. One Mn(+7→+2) takes 5e⁻ from five Fe²⁺.",
-        ),
-        balance(
-          "u4-k-q7",
-          "Balance the oxidation of $\\ce{Fe^2+}$ by acidic $\\ce{Cr2O7^2-}$:",
-          [
-            { formula: "Cr2O7^2-", side: "L" },
-            { formula: "Fe^2+", side: "L" },
-            { formula: "H+", side: "L" },
-            { formula: "Cr^3+", side: "R" },
-            { formula: "Fe^3+", side: "R" },
-            { formula: "H2O", side: "R" },
-          ],
-          [1, 6, 14, 2, 6, 7],
-          "$\\ce{Cr2O7^2- + 6Fe^2+ + 14H+ -> 2Cr^3+ + 6Fe^3+ + 7H2O}$. Dichromate accepts 6e⁻ per ion.",
         ),
       ],
     },

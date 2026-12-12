@@ -1,14 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BookOpen, Dumbbell, Flag, Search, Trophy, User } from "lucide-react";
-import { useEffect, useState } from "react";
-import { applyBackup, decodeSyncCode, type MoleoBackup } from "@/lib/backup";
+import { BookOpen, Dumbbell, Flag, Trophy, User } from "lucide-react";
+import { useEffect } from "react";
 import { cn } from "@/lib/cn";
-import { useHistory } from "@/lib/history";
 import { HEARTS_MAX, useProgress } from "@/lib/store";
-import { localDateKey } from "@/lib/utils";
 import { Mascot } from "./mascot";
-import { SearchModal } from "./search-modal";
-import { Button } from "./ui/button";
+
+let persistStarted = false;
 
 const NAV = [
   { to: "/", label: "Learn", icon: BookOpen },
@@ -33,18 +30,9 @@ export function TopStats() {
   const streak = useProgress((s) => s.streak);
   const gems = useProgress((s) => s.gems);
   const cram = useProgress((s) => s.cramMode);
-  const freeze = useProgress((s) => s.freeze);
   const last = useProgress((s) => s.lastActiveDate);
-  const today = localDateKey();
-  const d1 = new Date();
-  d1.setDate(d1.getDate() - 1);
-  const yesterday = localDateKey(d1);
-  const d2 = new Date();
-  d2.setDate(d2.getDate() - 2);
-  const twoDaysAgo = localDateKey(d2);
-  const streakAlive =
-    last === today || last === yesterday || (freeze && last === twoDaysAgo);
-  const streakLive = streakAlive ? streak : 0;
+  const today = new Date().toISOString().slice(0, 10);
+  const streakLive = last === today ? streak : streak > 0 && last ? streak : 0;
 
   return (
     <div className="flex items-center justify-end gap-4 px-1">
@@ -67,42 +55,16 @@ export function TopStats() {
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const regen = useProgress((s) => s.regenHearts);
-  const hydrateHistory = useHistory((s) => s.hydrate);
-  const [pendingRestore, setPendingRestore] = useState<MoleoBackup | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setSearchOpen((o) => !o);
-      }
+    if (!persistStarted) {
+      persistStarted = true;
+      void useProgress.persist.rehydrate();
     }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  useEffect(() => {
-    void hydrateHistory();
     regen();
     const t = setInterval(regen, 30000);
     return () => clearInterval(t);
-  }, [hydrateHistory, regen]);
-
-  useEffect(() => {
-    const hash = window.location.hash;
-    const match = hash.match(/restore=([^&]+)/);
-    if (!match?.[1]) return;
-    const decoded = decodeSyncCode(match[1]);
-    if (decoded) setPendingRestore(decoded);
-  }, []);
-
-  function clearRestoreParam() {
-    const cleaned = window.location.hash.replace(/([?&])restore=[^&]+&?/, (_, sep) =>
-      sep === "?" ? "?" : "",
-    ).replace(/\?$/, "");
-    window.history.replaceState(null, "", `${window.location.pathname}${cleaned || "#/"}`);
-  }
+  }, [regen]);
 
   return (
     <div className="min-h-dvh bg-paper text-ink">
@@ -112,16 +74,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <span className="text-2xl font-black text-duo">moleo</span>
         </Link>
         <nav className="flex flex-col gap-1">
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            className="mb-1 flex items-center justify-between rounded-[12px] border-2 border-line bg-canvas px-3 py-2.5 text-xs font-extrabold text-muted hover:border-sky hover:text-ink"
-          >
-            <span className="flex items-center gap-2 uppercase">
-              <Search className="size-4 text-sky" /> Search notes
-            </span>
-            <span className="rounded bg-paper px-1.5 py-0.5 text-[10px]">⌘K</span>
-          </button>
           {NAV.map((item) => {
             const on = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
             const Icon = item.icon;
@@ -152,57 +104,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Mascot size={32} />
           <span className="text-lg font-black text-duo">moleo</span>
         </Link>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            aria-label="Search notes"
-            className="flex size-9 items-center justify-center rounded-full border-2 border-line text-sky"
-          >
-            <Search className="size-4" />
-          </button>
-          <TopStats />
-        </div>
+        <TopStats />
       </header>
 
       <main className="mx-auto w-full max-w-[680px] px-4 pb-28 md:ml-[200px] md:max-w-none md:px-10 md:pb-10">
-        <div className="mx-auto w-full max-w-[680px]">
-          {pendingRestore && (
-            <div className="mt-4 rounded-[20px] border-2 border-sky bg-sky-soft p-4">
-              <p className="font-black text-ink">
-                Restore backup for {pendingRestore.progress.name} ({pendingRestore.progress.xp} XP)?
-              </p>
-              <p className="mt-1 text-sm font-bold text-muted">
-                This replaces your current local progress on this browser.
-              </p>
-              <div className="mt-3 flex gap-2">
-                <Button
-                  size="md"
-                  className="uppercase"
-                  onClick={() => {
-                    applyBackup(pendingRestore);
-                    setPendingRestore(null);
-                    clearRestoreParam();
-                  }}
-                >
-                  Restore progress
-                </Button>
-                <Button
-                  size="md"
-                  variant="secondary"
-                  className="uppercase"
-                  onClick={() => {
-                    setPendingRestore(null);
-                    clearRestoreParam();
-                  }}
-                >
-                  Dismiss
-                </Button>
-              </div>
-            </div>
-          )}
-          {children}
-        </div>
+        <div className="mx-auto w-full max-w-[680px]">{children}</div>
       </main>
 
       <nav className="fixed right-0 bottom-0 left-0 z-30 grid grid-cols-5 border-t-2 border-line bg-paper pb-[env(safe-area-inset-bottom)] md:hidden">
@@ -224,8 +130,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           );
         })}
       </nav>
-
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
 }

@@ -31,36 +31,31 @@ function ExamPage() {
                   <h2 className="text-xl font-black">{unit.title}</h2>
                 </div>
                 <ol className="space-y-3 p-4">
-                  {unit.examFlags.map((flag, i) => {
-                    const targetSkillId = unit.examFlagSkills[i] ?? unit.skills[0]!.id;
-                    return (
-                      <li key={flag} className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                        <div className="flex gap-3">
-                          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-heart-soft font-black text-heart">
-                            {i + 1}
-                          </span>
-                          <p className="pt-0.5 text-[15px] font-bold text-ink">{flag}</p>
-                        </div>
-                        <div className="flex shrink-0 gap-1.5 pl-11 sm:pl-0">
-                          <Link
-                            to="/notes/$skillId"
-                            params={{ skillId: targetSkillId }}
-                            className="inline-flex h-8 items-center gap-1 rounded-full border-2 border-line px-2.5 text-[11px] font-extrabold tracking-wide uppercase hover:bg-canvas"
-                          >
-                            <Flag className="size-3" /> Notes
-                          </Link>
-                          <Link
-                            to="/lesson/$skillId"
-                            params={{ skillId: targetSkillId }}
-                            className="inline-flex h-8 items-center rounded-full bg-duo px-2.5 text-[11px] font-extrabold tracking-wide text-white uppercase hover:brightness-105"
-                          >
-                            Drill
-                          </Link>
-                        </div>
-                      </li>
-                    );
-                  })}
+                  {unit.examFlags.map((flag, i) => (
+                    <li key={flag} className="flex gap-3">
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-heart-soft font-black text-heart">
+                        {i + 1}
+                      </span>
+                      <p className="pt-0.5 text-[15px] font-bold text-ink">{flag}</p>
+                    </li>
+                  ))}
                 </ol>
+                <div className="flex gap-2 border-t-2 border-line px-4 py-3">
+                  <Link
+                    to="/notes/$skillId"
+                    params={{ skillId: unit.skills[0]!.id }}
+                    className="inline-flex h-10 items-center gap-1 rounded-full border-2 border-line px-3 text-xs font-extrabold tracking-wide uppercase"
+                  >
+                    <Flag className="size-3.5" /> Open notes
+                  </Link>
+                  <Link
+                    to="/lesson/$skillId"
+                    params={{ skillId: unit.skills[0]!.id }}
+                    className="inline-flex h-10 items-center rounded-full bg-duo px-3 text-xs font-extrabold tracking-wide text-white uppercase"
+                  >
+                    Drill unit
+                  </Link>
+                </div>
               </li>
             );
           })}

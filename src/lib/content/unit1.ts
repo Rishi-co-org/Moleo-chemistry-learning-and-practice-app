@@ -141,16 +141,16 @@ export const unit1: ChemUnit = {
         },
         {
           kind: "formula",
-          text: "$x_A = \\frac{n_A}{n_A + n_B} \\quad \\text{and} \\quad x_A + x_B = 1$",
+          text: "xA = nA / (nA + nB)     and     xA + xB = 1",
           note: "Mole fractions in a mixture always add up to 1.",
         },
         {
           kind: "formula",
-          text: "$M = \\frac{\\text{moles of solute}}{\\text{volume of solution (L)}}$",
+          text: "Molarity M = moles of solute / volume of solution in L",
         },
         {
           kind: "formula",
-          text: "$m = \\frac{\\text{moles of solute}}{\\text{mass of solvent (kg)}}$",
+          text: "Molality m = moles of solute / mass of solvent in kg",
         },
         {
           kind: "qa",
@@ -261,7 +261,7 @@ export const unit1: ChemUnit = {
         },
         {
           kind: "formula",
-          text: "$p = K_H \\cdot x$",
+          text: "p = KH · x",
           note: "p = partial pressure of the gas; x = mole fraction of gas in solution; KH = Henry's law constant.",
         },
         {
@@ -578,7 +578,7 @@ export const unit1: ChemUnit = {
         },
         {
           kind: "formula",
-          text: "$\\Delta T_b = K_b \\cdot m \\qquad M_2 = \\frac{1000 \\cdot w_2 \\cdot K_b}{\\Delta T_b \\cdot w_1}$",
+          text: "ΔTb = Kb · m     M2 = (1000 · w2 · Kb) / (ΔTb · w1)",
           note: "Kb = ebullioscopic constant, unit K kg mol⁻¹. For water Kb = 0.52.",
         },
         { kind: "h", text: "3. Depression of freezing point" },
@@ -588,7 +588,7 @@ export const unit1: ChemUnit = {
         },
         {
           kind: "formula",
-          text: "$\\Delta T_f = K_f \\cdot m \\qquad M_2 = \\frac{1000 \\cdot w_2 \\cdot K_f}{\\Delta T_f \\cdot w_1}$",
+          text: "ΔTf = Kf · m     M2 = (1000 · w2 · Kf) / (ΔTf · w1)",
           note: "Kf = cryoscopic constant. Water Kf = 1.86 K kg mol⁻¹. Antifreeze is just this equation in a car radiator.",
         },
         {
@@ -615,7 +615,7 @@ export const unit1: ChemUnit = {
         },
         {
           kind: "formula",
-          text: "$\\pi = C R T = \\frac{n_2}{V} R T \\qquad M_2 = \\frac{w_2 R T}{\\pi V}$",
+          text: "π = C R T = (n2 / V) R T     M2 = (w2 R T) / (π V)",
           note: "Best method for molar masses of proteins and polymers — large π even when dilute, and you work at room temperature.",
         },
         {

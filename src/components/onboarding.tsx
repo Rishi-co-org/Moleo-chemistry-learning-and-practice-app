@@ -10,7 +10,6 @@ export function Onboarding() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [goal, setGoal] = useState(20);
-  const [cramMode, setCramMode] = useState(false);
 
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center px-2 py-8">
@@ -67,38 +66,9 @@ export function Onboarding() {
               </button>
             ))}
           </div>
-          <div className="mt-4 w-full text-left">
-            <p className="text-xs font-extrabold tracking-wide text-muted uppercase">Heart mode</p>
-            <div className="mt-2 grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setCramMode(false)}
-                className={
-                  !cramMode
-                    ? "rounded-[16px] border-2 border-b-4 border-sky bg-sky-soft p-3 text-left text-sky"
-                    : "rounded-[16px] border-2 border-b-4 border-line bg-paper p-3 text-left text-ink"
-                }
-              >
-                <p className="text-sm font-black">Standard (5 ♥)</p>
-                <p className="text-xs font-bold opacity-80">Mistakes cost a heart</p>
-              </button>
-              <button
-                type="button"
-                onClick={() => setCramMode(true)}
-                className={
-                  cramMode
-                    ? "rounded-[16px] border-2 border-b-4 border-sky bg-sky-soft p-3 text-left text-sky"
-                    : "rounded-[16px] border-2 border-b-4 border-line bg-paper p-3 text-left text-ink"
-                }
-              >
-                <p className="text-sm font-black">Exam night (∞)</p>
-                <p className="text-xs font-bold opacity-80">Unlimited hearts</p>
-              </button>
-            </div>
-          </div>
           <Button
             className="mt-6 w-full uppercase"
-            onClick={() => complete(name.trim() || "Chemist", goal, cramMode)}
+            onClick={() => complete(name.trim() || "Chemist", goal)}
           >
             Start learning
           </Button>

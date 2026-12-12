@@ -56,7 +56,7 @@ export const EXTRA_B: Record<string, Exercise[]> = {
     ["mcq", "If Ea is larger, the same T rise changes k", ["less", "more", "not at all", "only if catalysed"], 1, "Steeper Arrhenius slope. High-Ea reactions are more T-sensitive."],
     ["tf", "A catalyst is consumed in the overall balanced equation.", false, "It is regenerated. It may appear in a mechanism and leave again."],
     ["mcq", "Effective collisions are those that", ["just bounce", "have enough energy and the right orientation", "happen in the dark", "have Ea = 0"], 1, "These actually form products."],
-    ["mcq", "log(k2/k1) formula uses R = 8.314 J K⁻¹ mol⁻¹, so Ea should be in", ["kJ always", "J mol⁻¹ (or convert kJ → J)", "calories only", "volts"], 1, "Keep Ea and R in matching units. 50 kJ = 50000 J."],
+    ["num", "log(k2/k1) formula uses R = 8.314 J K⁻¹ mol⁻¹, so Ea should be in", ["kJ always", "J mol⁻¹ (or convert kJ → J)", "calories only", "volts"], 1, "Keep Ea and R in matching units. 50 kJ = 50000 J."],
   ]),
   "u4-tm": pack("u4-tm", [
     ["mcq", "IUPAC: a transition metal has", ["only s electrons", "an incomplete d subshell in the atom or a common ion", "Z > 80", "no d electrons"], 1, "Zn, Cd, Hg are d¹⁰ in atom and ion, so they are not transition metals."],

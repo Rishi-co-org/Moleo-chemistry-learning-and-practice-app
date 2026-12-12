@@ -1,5 +1,5 @@
 import type { ChemUnit } from "./types";
-import { balance, fill, match, mcq, tap, tf } from "./helpers";
+import { fill, match, mcq, tap, tf } from "./helpers";
 
 export const unit9: ChemUnit = {
   id: "amines",
@@ -219,20 +219,6 @@ export const unit9: ChemUnit = {
           ["stable at room T", "highly unstable", "used in azo dyes", "solids sold in bottles"],
           1,
           "Only aromatic diazonium, resonance-stabilised, are synthetically useful — and even those need ice.",
-        ),
-        balance(
-          "u9-d-q6",
-          "Balance the diazotisation of aniline at $0\\text{–}5^\\circ\\text{C}$:",
-          [
-            { formula: "C6H5NH2", side: "L" },
-            { formula: "NaNO2", side: "L" },
-            { formula: "HCl", side: "L" },
-            { formula: "C6H5N2Cl", side: "R" },
-            { formula: "NaCl", side: "R" },
-            { formula: "H2O", side: "R" },
-          ],
-          [1, 1, 2, 1, 1, 2],
-          "$\\ce{C6H5NH2 + NaNO2 + 2HCl -> C6H5N2+Cl- + NaCl + 2H2O}$. Two HCl are needed: one makes $\\ce{HNO2}$ and one protonates/forms the salt.",
         ),
       ],
     },
